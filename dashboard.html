@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Dengue Porto Nacional</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="index.html" class="brand side-brand">
+      <span class="brand-icon">🦟</span>
+      <span>Dengue PN</span>
+    </a>
+
+    <nav class="side-nav">
+      <a href="dashboard.html" class="active">📊 Dashboard</a>
+      <a href="sobre.html">📘 Sobre</a>
+      <a href="index.html">🏠 Início</a>
+    </nav>
+
+    <div class="side-footer">
+      <button id="themeToggle" class="theme-btn wide" type="button">🌙 Tema</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <span class="tag">Porto Nacional - TO</span>
+        <h1>Dashboard Epidemiológico da Dengue</h1>
+        <p>Casos por ano e por bairro com leitura automática da planilha Excel.</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="printBtn" class="btn btn-secondary" type="button">Imprimir / PDF</button>
+        <button id="exportBtn" class="btn btn-primary" type="button">Exportar gráficos</button>
+      </div>
+    </header>
+
+    <section class="filters">
+      <label>
+        Ano
+        <select id="yearFilter">
+          <option value="all">Todos os anos</option>
+        </select>
+      </label>
+
+      <label>
+        Pesquisar bairro
+        <input id="bairroSearch" type="search" placeholder="Digite o nome do bairro..." />
+      </label>
+
+      <label>
+        Bairro
+        <select id="bairroFilter">
+          <option value="all">Todos os bairros</option>
+        </select>
+      </label>
+
+      <button id="clearFilters" class="btn btn-secondary" type="button">Limpar filtros</button>
+    </section>
+
+    <section id="statusBox" class="status-box">
+      Carregando dados da planilha...
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span>🦟</span>
+        <div>
+          <small>Total de Casos</small>
+          <strong id="totalCasos">0</strong>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span>🏘️</span>
+        <div>
+          <small>Total de Bairros</small>
+          <strong id="totalBairros">0</strong>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span>📅</span>
+        <div>
+          <small>Ano com mais casos</small>
+          <strong id="anoMaior">-</strong>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span>📈</span>
+        <div>
+          <small>Média anual</small>
+          <strong id="mediaAnual">0</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="chart-card">
+        <div class="chart-title">
+          <h2>Casos por Ano</h2>
+          <p>Soma de casos agrupados por ano.</p>
+        </div>
+        <canvas id="chartAno"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-title">
+          <h2>Casos por Bairro</h2>
+          <p>Ranking dos bairros com maior número de casos.</p>
+        </div>
+        <canvas id="chartBairro"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-title">
+          <h2>Evolução Temporal</h2>
+          <p>Variação anual dos casos.</p>
+        </div>
+        <canvas id="chartLinha"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-title">
+          <h2>Distribuição por Ano</h2>
+          <p>Participação percentual por ano.</p>
+        </div>
+        <canvas id="chartRosca"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

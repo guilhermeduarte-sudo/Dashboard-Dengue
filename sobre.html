@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre | Dashboard Dengue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">🦟</span>
+      <span>Dashboard Dengue</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="sobre.html">Sobre</a>
+      <button id="themeToggle" class="theme-btn" type="button">🌙</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="content-card">
+      <span class="tag">Metodologia</span>
+      <h1>Sobre o projeto</h1>
+      <p>
+        Este site foi criado para apresentar, de forma visual e interativa,
+        os dados de casos de dengue por bairro e ano no município de Porto Nacional.
+      </p>
+
+      <div class="info-grid">
+        <article>
+          <h3>Objetivo</h3>
+          <p>Facilitar a leitura dos dados epidemiológicos por meio de indicadores e gráficos.</p>
+        </article>
+
+        <article>
+          <h3>Fonte dos dados</h3>
+          <p>Planilha <strong>Base_Dengue_Organizada.xlsx</strong>, inserida na pasta <strong>dados</strong>.</p>
+        </article>
+
+        <article>
+          <h3>Indicadores</h3>
+          <p>Total de casos, total de bairros, ano com maior número de casos e média anual.</p>
+        </article>
+
+        <article>
+          <h3>Tecnologias</h3>
+          <p>HTML, CSS, JavaScript, Chart.js e SheetJS.</p>
+        </article>
+      </div>
+
+      <a href="dashboard.html" class="btn btn-primary">Abrir dashboard</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Dashboard Epidemiológico da Dengue — Porto Nacional/TO</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

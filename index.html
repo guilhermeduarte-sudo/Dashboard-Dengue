@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Dengue | Porto Nacional</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">🦟</span>
+      <span>Dashboard Dengue</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="sobre.html">Sobre</a>
+      <button id="themeToggle" class="theme-btn" type="button">🌙</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <section class="hero-content">
+      <span class="tag">Porto Nacional - Tocantins</span>
+      <h1>Dashboard Epidemiológico da Dengue</h1>
+      <p>
+        Painel web para apresentar os casos de dengue por ano e por bairro,
+        com indicadores, gráficos interativos, filtros e visual profissional.
+      </p>
+
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">Acessar Dashboard</a>
+        <a href="sobre.html" class="btn btn-secondary">Ver metodologia</a>
+      </div>
+    </section>
+
+    <section class="preview-card">
+      <div class="preview-top">
+        <div>
+          <small>Total de casos</small>
+          <strong>Carregamento automático</strong>
+        </div>
+        <span>📊</span>
+      </div>
+
+      <div class="mini-grid">
+        <div></div><div></div><div></div><div></div>
+      </div>
+
+      <div class="bars">
+        <span style="height: 45%"></span>
+        <span style="height: 70%"></span>
+        <span style="height: 38%"></span>
+        <span style="height: 88%"></span>
+        <span style="height: 55%"></span>
+        <span style="height: 74%"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Dashboard Epidemiológico da Dengue — Porto Nacional/TO</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>
